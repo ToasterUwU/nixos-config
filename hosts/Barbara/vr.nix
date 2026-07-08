@@ -49,6 +49,129 @@
       name = "0001-drm-amdgpu-fix-check-in-amdgpu_hmm_invalidate_gfx";
       patch = ../../assets/kernel/0001-drm-amdgpu-fix-check-in-amdgpu_hmm_invalidate_gfx.patch;
     }
+    {
+      name = "disable-unused-drivers";
+      patch = null;
+      structuredExtraConfig = with lib.kernel; {
+        # Disable support for non-AMD CPUs and Intel power management
+        CPU_SUP_INTEL = lib.mkForce no;
+        CPU_SUP_HYGON = lib.mkForce no; # AMD-based Chinese clone, redundant on genuine AMD Ryzen
+        CPU_SUP_CENTAUR = lib.mkForce no;
+        CPU_SUP_ZHAOXIN = lib.mkForce no;
+        X86_INTEL_PSTATE = lib.mkForce no;
+        KVM_INTEL = lib.mkForce no;
+
+        # Disable Guest VM Virtualization Drivers (Host runs bare-metal, not as guest)
+        HYPERVISOR_GUEST = lib.mkForce no;
+
+        # Disable non-AMD GPU drivers
+        DRM_I915 = lib.mkForce no;
+        DRM_XE = lib.mkForce no;
+        DRM_NOUVEAU = lib.mkForce no;
+        DRM_RADEON = lib.mkForce no; # Legacy Radeon (non-amdgpu)
+        DRM_GMA500 = lib.mkForce no;
+        DRM_VMWGFX = lib.mkForce no;
+        DRM_VIRTIO_GPU = lib.mkForce no;
+        DRM_BOCHS = lib.mkForce no;
+        DRM_XEN_FRONTEND = lib.mkForce no;
+        DRM_VBOXVIDEO = lib.mkForce no;
+
+        # Disable mobile broadband / cellular modems (LTE/5G)
+        WWAN = lib.mkForce no;
+
+        # Disable InfiniBand (high-performance networking not used here)
+        INFINIBAND = lib.mkForce no;
+
+        # Disable System-on-Chip (SoC) audio and non-essential HDA Codecs (keeping ALC662 & HDMI)
+        SND_SOC = lib.mkForce no;
+        SND_HDA_CODEC_ANALOG = lib.mkForce no;
+        SND_HDA_CODEC_SIGMATEL = lib.mkForce no;
+        SND_HDA_CODEC_VIA = lib.mkForce no;
+        SND_HDA_CODEC_CONEXANT = lib.mkForce no;
+        SND_HDA_CODEC_SENARYTECH = lib.mkForce no;
+        SND_HDA_CODEC_CA0110 = lib.mkForce no;
+        SND_HDA_CODEC_CA0132 = lib.mkForce no;
+        SND_HDA_CODEC_CMEDIA = lib.mkForce no;
+        SND_HDA_CODEC_CM9825 = lib.mkForce no;
+        SND_HDA_CODEC_SI3054 = lib.mkForce no;
+        SND_HDA_CODEC_CIRRUS = lib.mkForce no;
+
+        # Disable Laptop ACPI/Platform Drivers (keeping Gigabyte)
+        ASUS_LAPTOP = lib.mkForce no;
+        ASUS_WMI = lib.mkForce no;
+        THINKPAD_ACPI = lib.mkForce no;
+        DELL_LAPTOP = lib.mkForce no;
+        DELL_WMI = lib.mkForce no;
+        HP_WMI = lib.mkForce no;
+        HP_ILO = lib.mkForce no;
+        MSI_LAPTOP = lib.mkForce no;
+        MSI_WMI = lib.mkForce no;
+        SAMSUNG_LAPTOP = lib.mkForce no;
+        SONY_LAPTOP = lib.mkForce no;
+        TOSHIBA_WMI = lib.mkForce no;
+        ACER_WMI = lib.mkForce no;
+        COMPAL_LAPTOP = lib.mkForce no;
+        FUJITSU_LAPTOP = lib.mkForce no;
+
+        # Disable touchscreens and drawing tablets (no tablets are used)
+        INPUT_TOUCHSCREEN = lib.mkForce no;
+        TABLET_USB_ACECAD = lib.mkForce no;
+        TABLET_USB_AIPTEK = lib.mkForce no;
+        TABLET_USB_HANWANG = lib.mkForce no;
+        TABLET_USB_KBTAB = lib.mkForce no;
+        TABLET_USB_PEGASUS = lib.mkForce no;
+        TABLET_SERIAL_WACOM4 = lib.mkForce no;
+        INPUT_TABLET = lib.mkForce no;
+        HID_WACOM = lib.mkForce no;
+
+        # Disable TV Tuners, Radio, and SDR (Software Defined Radio)
+        MEDIA_ANALOG_TV_SUPPORT = lib.mkForce no;
+        MEDIA_DIGITAL_TV_SUPPORT = lib.mkForce no;
+        MEDIA_RADIO_SUPPORT = lib.mkForce no;
+        MEDIA_SDR_SUPPORT = lib.mkForce no;
+        MEDIA_PCI_SUPPORT = lib.mkForce no;
+
+        # Disable Industrial I/O (IIO) sensors
+        IIO = lib.mkForce no;
+
+        # Disable obsolete hardware interfaces / buses
+        FIREWIRE = lib.mkForce no;
+        PCMCIA = lib.mkForce no;
+        PARPORT = lib.mkForce no;
+
+        # Disable unused / obsolete network protocols
+        ATM = lib.mkForce no;
+        CAN = lib.mkForce no;
+        RDS = lib.mkForce no;
+        TIPC = lib.mkForce no;
+
+        # Disable enterprise/datacentre storage controllers
+        SCSI_AACRAID = lib.mkForce no;
+        SCSI_AIC7XXX = lib.mkForce no;
+        SCSI_AIC79XX = lib.mkForce no;
+        SCSI_AIC94XX = lib.mkForce no;
+        SCSI_MVSAS = lib.mkForce no;
+        SCSI_MPT2SAS = lib.mkForce no;
+        SCSI_MPT3SAS = lib.mkForce no;
+        SCSI_ISCI = lib.mkForce no;
+        SCSI_PM8001 = lib.mkForce no;
+        SCSI_UFSHCD = lib.mkForce no;
+        MEGARAID_NEWGEN = lib.mkForce no;
+        MEGARAID_MM = lib.mkForce no;
+        MEGARAID_MAILBOX = lib.mkForce no;
+        MEGARAID_LEGACY = lib.mkForce no;
+        MEGARAID_SAS = lib.mkForce no;
+        FUSION = lib.mkForce no;
+        SCSI_QLA_FC = lib.mkForce no;
+
+        # Disable enterprise Mellanox network drivers
+        MLX4_CORE = lib.mkForce no;
+        MLX5_CORE = lib.mkForce no;
+
+        # Disable Chromebook platforms
+        CHROME_PLATFORMS = lib.mkForce no;
+      };
+    }
   ];
 
   # Udev rules for Bigscreen devices
