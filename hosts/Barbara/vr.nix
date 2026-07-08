@@ -88,6 +88,7 @@
     buttplug-lite
     nrfconnect
     slimevr
+    eyetrackvr
   ];
 
   services.monado = {
