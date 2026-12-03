@@ -99,10 +99,6 @@
             "forceUpdate": "",
             "processes": [
               {
-                "fileName": "${lib.getExe pkgs.ed-odyssey-materials-helper}",
-                "keepOpen": true
-              },
-              {
                 "fileName": "${lib.getExe pkgs.lmstudio}",
                 "keepOpen": true
               },
