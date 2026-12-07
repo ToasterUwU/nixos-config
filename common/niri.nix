@@ -248,7 +248,7 @@
               [
                 { sh = lib.getExe config.programs.noctalia.package; }
                 { sh = "${afterTray}; discord"; }
-                { sh = "${afterTray}; ${afterWindow} discord; sable"; }
+                { sh = "${afterTray}; ${afterWindow} discord; moe.sable.client"; }
                 { sh = "${afterTray}; openrgb --startminimized --profile Pink"; }
                 { sh = "${afterTray}; easyeffects --hide-window"; }
                 { sh = "${afterTray}; super-productivity"; }
