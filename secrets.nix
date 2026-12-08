@@ -29,4 +29,21 @@ in
   "secrets/common/noctalia-hassio-settings.toml.age".publicKeys = [ aki ] ++ systems;
 
   "secrets/common/hermes-env.age".publicKeys = [ aki ] ++ systems;
+
+  "secrets/Barbara/syncthing-cert.pem.age".publicKeys = [
+    aki
+    Barbara
+  ];
+  "secrets/Barbara/syncthing-key.pem.age".publicKeys = [
+    aki
+    Barbara
+  ];
+  "secrets/Gertrude/syncthing-cert.pem.age".publicKeys = [
+    aki
+    Gertrude
+  ];
+  "secrets/Gertrude/syncthing-key.pem.age".publicKeys = [
+    aki
+    Gertrude
+  ];
 }

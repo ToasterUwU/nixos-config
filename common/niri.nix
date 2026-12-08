@@ -186,11 +186,6 @@
           };
         };
         home.file = {
-          # Real directories with per-file symlinks, so plugins like daily-wallpaper can write into it
-          "Pictures/Backgrounds" = {
-            source = ../assets/wallpapers;
-            recursive = true;
-          };
           ".gnome2/accels/nemo".text = ''
             (gtk_accel_path "<Actions>/DirViewActions/OpenInTerminal" "F4")
           '';
