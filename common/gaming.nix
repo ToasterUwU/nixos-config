@@ -4,7 +4,6 @@
   steam-config-nix,
   nix-cachyos-kernel,
   nix-gaming-edge,
-  millennium,
   ...
 }:
 {
@@ -12,7 +11,6 @@
     nix-cachyos-kernel.overlays.pinned
     nix-gaming-edge.overlays.default
     nix-gaming-edge.overlays.proton-cachyos
-    millennium.overlays.default
   ];
 
   services.hardware.openrgb.enable = true;
@@ -43,7 +41,7 @@
     localNetworkGameTransfers.openFirewall = true;
     remotePlay.openFirewall = true;
     protontricks.enable = true;
-    package = pkgs.millennium-steam.override {
+    package = pkgs.steamWithMillennium.override {
       extraProfile = ''
         unset TZ
         export PROTON_ENABLE_WAYLAND=1
