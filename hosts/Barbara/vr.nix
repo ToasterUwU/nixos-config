@@ -484,7 +484,7 @@ in
     lighthouse-steamvr
     monado-start
     buttplug-lite
-    nrfconnect
+    # nrfconnect
     slimevr
     etvr
   ];
