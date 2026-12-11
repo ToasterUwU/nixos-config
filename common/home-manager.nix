@@ -469,22 +469,6 @@
               User = "root";
             };
 
-            mongo-db = {
-              HostName = "192.168.178.9";
-            };
-
-            smart-home = {
-              HostName = "192.168.178.6";
-            };
-
-            tor-node = {
-              HostName = "192.168.178.18";
-            };
-
-            xen-orchestra = {
-              HostName = "192.168.178.5";
-            };
-
             gutruhn = {
               HostName = "192.168.178.3";
             };
@@ -501,10 +485,6 @@
 
             barbara = {
               HostName = "192.168.178.100";
-            };
-
-            rouge = {
-              HostName = "192.168.178.178";
             };
           };
         };
