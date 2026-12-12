@@ -38,6 +38,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hermes-agent.url = "github:NousResearch/hermes-agent";
+    nori.url = "github:norifm/nori";
     nixpkgs-patch-add-plugin-deps-for-edmarketconnector = {
       url = "https://github.com/NixOS/nixpkgs/pull/506770.diff";
       flake = false;

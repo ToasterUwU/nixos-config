@@ -3,6 +3,7 @@
   config,
   agenix,
   lib,
+  nori,
   ...
 }:
 {
@@ -10,7 +11,10 @@
     "aki-password".file = ../secrets/common/aki-password.age;
   };
 
-  nixpkgs.overlays = [ (self: super: import ../pkgs { pkgs = super; }) ];
+  nixpkgs.overlays = [
+    (self: super: import ../pkgs { pkgs = super; })
+    nori.overlays.default
+  ];
 
   nix.settings.experimental-features = [
     "nix-command"
@@ -231,12 +235,13 @@
       tor-browser
       ungoogled-chromium
       mprisence
-      supersonic
+      nori-desktop
+      nori-cli
       deezy
       mpv
       simple-scan
       pdfarranger
-      # makemkv
+      makemkv
       handbrake
       mediainfo
       ffmpeg-full
