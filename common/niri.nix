@@ -908,7 +908,11 @@
                   notify_due = true;
                 };
                 "nilsonlinux/rss-notifier" = {
-                  feeds = [ "https://www.lttlabs.com/articles/rss.xml" ];
+                  feeds = [
+                    "https://www.lttlabs.com/articles/rss.xml"
+                    "https://repology.org/maintainer/aki%40toasteruwu.com/feed-for-repo/nix_unstable/atom"
+                    "https://repology.org/maintainer/aki%40toasteruwu.com/feed-for-repo/nix_stable_26_11/atom"
+                  ];
                   refresh_minutes = 10;
                   notify_new = false;
                 };
