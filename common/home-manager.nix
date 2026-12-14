@@ -300,14 +300,13 @@
                 enable = true;
                 exportContacts = true;
               };
-              expressionCloner.enable = true;
+              expressionManager.enable = true;
               fakeNitro.enable = true;
               favoriteEmojiFirst.enable = true;
               findReply.enable = true;
               fixFileExtensions.enable = true;
               fixImagesQuality.enable = true;
               fixSpotifyEmbeds.enable = true;
-              fixYoutubeEmbeds.enable = true;
               followVoiceUser.enable = true;
               forceOwnerCrown.enable = true;
               betterForwards.enable = true;
@@ -368,7 +367,6 @@
               volumeBooster.enable = true;
               whoReacted.enable = true;
               whosWatching.enable = true;
-              youtubeAdblock.enable = true;
             };
           };
         };
