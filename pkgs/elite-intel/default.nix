@@ -74,6 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
     # -Delite.intel.updates.disabled=true turns off the update check and the
     # self-updater, which would rewrite the (read-only) install directory.
     ./patches/allow-disabling-updater.patch
+    # Address the commander only by the entered name instead of randomly by rank or title too.
+    ./patches/address-by-name-only.patch
   ];
 
   postPatch = ''

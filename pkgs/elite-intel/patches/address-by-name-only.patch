@@ -1,0 +1,30 @@
+diff --git a/app/src/main/java/elite/intel/ai/brain/commons/PromptFactory.java b/app/src/main/java/elite/intel/ai/brain/commons/PromptFactory.java
+--- a/app/src/main/java/elite/intel/ai/brain/commons/PromptFactory.java
++++ b/app/src/main/java/elite/intel/ai/brain/commons/PromptFactory.java
+@@ -151,6 +151,12 @@
+             return;
+         }
+         String playerName = playerSession.getSpokenName();
++        // A name the commander typed is the only form used; rank and honorific only stand in without one.
++        if (playerName != null) {
++            sb.append("When addressing ").append(addressee).append(", always use: ").append(playerName)
++                    .append(". Never address ").append(addressee).append(" by rank or title.\n");
++            return;
++        }
+         // Both forms are derived from the stored (language-independent) navy rank numbers rather than from
+         // the captured rank string, so equal standing in both navies is re-drawn on every prompt.
+         Integer empireRank = playerSession.getRankAndProgressDto().getCombatRankEmpire();
+diff --git a/app/src/main/java/elite/intel/session/PlayerSession.java b/app/src/main/java/elite/intel/session/PlayerSession.java
+--- a/app/src/main/java/elite/intel/session/PlayerSession.java
++++ b/app/src/main/java/elite/intel/session/PlayerSession.java
+@@ -970,6 +970,10 @@
+             return "";
+         }
+         String playerName = getSpokenName();
++        // A name the commander typed is the only form used; rank and honorific only stand in without one.
++        if (playerName != null) {
++            return playerName;
++        }
+         // Rank and honorific are both derived from the stored (language-independent) navy rank numbers, so
+         // equal standing in both navies is re-drawn on every address rather than frozen at rank-up time.
+         Integer empireRank = getRankAndProgressDto().getCombatRankEmpire();
