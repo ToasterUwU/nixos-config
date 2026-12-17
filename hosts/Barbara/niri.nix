@@ -18,7 +18,7 @@
                   x = 2560;
                   y = 0;
                 };
-                variable-refresh-rate = true;
+                variable-refresh-rate = "on-demand";
               };
               "HDMI-A-1" = {
                 position = {
