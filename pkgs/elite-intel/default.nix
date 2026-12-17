@@ -4,7 +4,6 @@
   callPackage,
   fetchFromGitHub,
   fetchurl,
-  fetchzip,
   replaceVars,
   runtimeShell,
   gradle_8,
@@ -59,13 +58,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "elite-intel";
-  version = "1.1.0025";
+  version = "1.2.0004";
 
   src = fetchFromGitHub {
     owner = "SudoKrondor";
     repo = "EliteIntel";
     tag = "v-${finalAttrs.version}";
-    hash = "sha256-mMK3Bi/TY43bCviU16Qrehhi3IKVwa9k+vX0MF2m6Go=";
+    hash = "sha256-XmMW3SqGyyEKO5faRu/MfAqPUEylyA9i6G0NgwIrHwA=";
   };
 
   patches = [
@@ -88,13 +87,6 @@ stdenv.mkDerivation (finalAttrs: {
                      "files('${finalAttrs.passthru.onnxruntime-java}/share/java/onnxruntime.jar')" \
       --replace-fail "include '**/native/**/*.so'" "" \
       --replace-fail "include '**/native/**/*.dll'" ""
-
-    # The Sonatype snapshots repository is gone and nothing needs it.
-    sed -i '/maven {/{N;N;/oss\.sonatype\.org/d}' build.gradle app/build.gradle
-    if grep -q oss.sonatype.org build.gradle app/build.gradle; then
-      echo "failed to remove the Sonatype repository" >&2
-      exit 1
-    fi
 
     # Tuned for upstream's workstation (6 GB daemon heap, configuration cache).
     cat > gradle.properties <<EOF
@@ -159,18 +151,6 @@ stdenv.mkDerivation (finalAttrs: {
         ln -sf ${pin.file} $app/${path}
       '') finalAttrs.passthru.models.files
     )}
-    espeak=$app/tts/kokoro-multi-lang-v1_0/espeak-ng-data
-    espeakPinned=${finalAttrs.passthru.models.kokoroEspeakNgData}/espeak-ng-data
-    while IFS= read -r -d "" pointer; do
-      oid=$(lfsOid "$pointer")
-      actual=$(sha256sum < "$espeakPinned/''${pointer#$espeak/}")
-      if [ -z "$oid" ] || [ "$oid  -" != "$actual" ]; then
-        echo "''${pointer#$app/} changed upstream; update models.nix" >&2
-        exit 1
-      fi
-    done < <(find $espeak -type f -print0)
-    rm -r $espeak
-    ln -s $espeakPinned $espeak
     if grep -rl '^version https://git-lfs.github.com/spec' $app; then
       echo "the files above are LFS pointers without a pin in models.nix" >&2
       exit 1
@@ -226,7 +206,7 @@ stdenv.mkDerivation (finalAttrs: {
     sherpa-onnx-java = callPackage ./sherpa-onnx-java.nix { };
     onnxruntime-java = callPackage ./onnxruntime-java.nix { };
     models = import ./models.nix {
-      inherit fetchurl fetchzip;
+      inherit fetchurl;
       inherit (finalAttrs) src;
     };
 
@@ -252,7 +232,7 @@ stdenv.mkDerivation (finalAttrs: {
       asl20
       # Models
       cc-by-40 # parakeet-tdt-0.6b-v3
-      mit # supertonic-3, multilingual-e5-small; kokoro is asl20
+      mit # supertonic-3, multilingual-e5-small, ruaccent-tiny2.1
     ];
     sourceProvenance = with lib.sourceTypes; [
       fromSource

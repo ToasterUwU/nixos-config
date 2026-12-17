@@ -108,6 +108,9 @@ in
         ${lib.concatMapStringsSep "\n" (s: "cp ${s.src} ./${s.name}") cache}
       '';
 
+      # espeak-ng builds with -Wno-format, which GCC 16 rejects alongside -Werror=format-security.
+      hardeningDisable = (previousAttrs.hardeningDisable or [ ]) ++ [ "format" ];
+
       cmakeFlags = previousAttrs.cmakeFlags ++ [
         (lib.cmakeBool "SHERPA_ONNX_ENABLE_JNI" true)
       ];

@@ -7,7 +7,6 @@
 # a model fails to build until its pin here is updated.
 {
   fetchurl,
-  fetchzip,
   src,
 }:
 
@@ -22,15 +21,14 @@ let
 
   parakeet = huggingFace "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8" "2bda32ec70b097a55adaa07d9a7173915b43cc78";
   supertonic = huggingFace "csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11" "cca5a0e6c96e1d2c720986bf7e75fcc81dee3ae4";
+  ruaccent = huggingFace "ruaccent/accentuator" "b78ae5ea1e62beaf138bed1865cd8c3b0b5ca855";
   e5 = huggingFace "Xenova/multilingual-e5-small" "761b726dd34fb83930e26aab4e9ac3899aa1fa78";
 
-  # EliteIntel ships its own 53-speaker build of kokoro-multi-lang-v1_0 (the
-  # published one has 54, and the app hardcodes speaker ids), so these two come
-  # from upstream's LFS storage.
-  kokoro = file: oid: {
+  # Files only published in upstream's own LFS storage.
+  eliteIntel = path: oid: {
     inherit oid;
     file = fetchurl {
-      url = "https://github.com/SudoKrondor/EliteIntel/raw/${src.rev}/distribution/tts/kokoro-multi-lang-v1_0/${file}";
+      url = "https://github.com/SudoKrondor/EliteIntel/raw/${src.rev}/distribution/${path}";
       hash = "sha256:${oid}";
     };
   };
@@ -45,11 +43,6 @@ in
     "parakeet/joiner.int8.onnx" =
       parakeet "joiner.int8.onnx" "3164c13fc2821009440d20fcb5fdc78bff28b4db2f8d0f0b329101719c0948b3";
 
-    "tts/kokoro-multi-lang-v1_0/model.onnx" =
-      kokoro "model.onnx" "c436dc6a842b62aba06af67e40bafcfb9c60ac3af895358f1974ad9a7f7c026b";
-    "tts/kokoro-multi-lang-v1_0/voices.bin" =
-      kokoro "voices.bin" "8a77c0d397026208d22211f37670b5b3b11e03f190756b25a1d24041fced82a9";
-
     "tts/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/duration_predictor.int8.onnx" =
       supertonic "duration_predictor.int8.onnx" "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db";
     "tts/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/text_encoder.int8.onnx" =
@@ -60,22 +53,20 @@ in
       supertonic "vector_estimator.int8.onnx" "20cd86fa5c6effedfda0e7cffe5b0569ca401c440a0c3a1d72bf39286c0db3fd";
     "tts/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/vocoder.int8.onnx" =
       supertonic "vocoder.int8.onnx" "e923d60f53f95eb1ce235f1dc33ec56d9c057823c96fa6f8acf98f32b0da6152";
+    # Upstream's own repack with its speaker cast; the app hardcodes speaker ids.
     "tts/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/voice.bin" =
-      supertonic "voice.bin" "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8";
+      eliteIntel "tts/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/voice.bin" "72dddbd36c8eb078a3b3578c4832ace66f702bda3daa38e045c60f7cdef298e2";
+
+    "tts/ruaccent-tiny2.1/nn/nn_accent/model.onnx" =
+      ruaccent "nn/nn_accent/model.onnx" "4e393144e45626f6f1062a0784ef06f921b97321a8e7b87ac2a09a892286500a";
+    "tts/ruaccent-tiny2.1/nn/nn_omograph/tiny2.1/model.onnx" =
+      ruaccent "nn/nn_omograph/tiny2.1/model.onnx" "2f60ac3391b6ac2500792dc9125414c95767b6b3c49adb8472b7ab6574fe84e8";
+    "tts/ruaccent-tiny2.1/nn/nn_yo_homograph_resolver/model.onnx" =
+      ruaccent "nn/nn_yo_homograph_resolver/model.onnx" "42cc85bf0c4b319dfe3d89fa17b162a92fd5e1c651a657cb3d5f44978d4e70ac";
 
     "embed/multilingual-e5-small/model_quantized.onnx" =
       e5 "onnx/model_quantized.onnx" "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193";
     "embed/multilingual-e5-small/tokenizer.json" =
       e5 "tokenizer.json" "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39";
-  };
-
-  # 355 small files, all LFS pointers upstream; identical to the published model's.
-  kokoroEspeakNgData = fetchzip {
-    name = "kokoro-multi-lang-v1_0-espeak-ng-data";
-    url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2";
-    postFetch = ''
-      find $out -mindepth 1 -maxdepth 1 ! -name espeak-ng-data -exec rm -r {} +
-    '';
-    hash = "sha256-GVXiBKBO5CyWuiX0bjX6qAEiKkAL7D16EANV41NkPQQ=";
   };
 }
