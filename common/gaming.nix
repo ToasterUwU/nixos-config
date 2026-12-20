@@ -267,6 +267,10 @@
               name = "RUMBLE";
               env.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = 1;
             };
+            "4374010" = {
+              name = "Asteria: Fate of the Fallen Playtest";
+              env.PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = 1;
+            };
             "4704690" = {
               name = "Meccha Chameleon";
               wrappers = [
