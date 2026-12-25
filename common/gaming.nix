@@ -152,8 +152,6 @@
                 "-Device"
                 "SteamVR"
                 "-ForceBabble"
-                "-LoadAssembly"
-                "Libraries/ResoniteModLoader.dll"
               ];
               env = {
                 PRESSURE_VESSEL_IMPORT_OPENXR_1_RUNTIMES = 1;
