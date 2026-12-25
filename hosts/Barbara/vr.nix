@@ -486,7 +486,7 @@ in
     buttplug-lite
     # nrfconnect
     slimevr
-    etvr
+    eyetrackvr
   ];
 
   services.monado = {
@@ -540,8 +540,10 @@ in
         icon = "steam_icon_2519830";
         categories = [ "Game" ];
         exec = "${pkgs.writeShellScript "resonite-modded" ''
+          ${lib.getExe pkgs.eyetrackvr} &
           steam &
           sleep 10
+          # Baballonia
           steam steam://rungameid/4091970
           exec ${pkgs.gale}/bin/gale --game resonite --profile Default --launch
         ''}";
