@@ -32,6 +32,7 @@
 
   specialisation.eac.configuration = {
     programs.epic-games-launcher.enable = true;
+    programs.epic-games-launcher.extraEnv.XR_RUNTIME_JSON = "/dev/null"; # Monado needs Vulkan extensions Proton lacks, which breaks Direct3D
     boot.kernelModules.v4l2loopback = lib.mkForce false; # Unsigned, cannot load here
     boot.initrd.kernelModules.amdgpu = lib.mkForce false; # Keeps the GPU firmware out of the initrd to save ESP space
   };
