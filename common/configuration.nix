@@ -232,6 +232,7 @@
       bitwarden-desktop
       cyberia
       signal-desktop
+      sable-desktop
       tor-browser
       ungoogled-chromium
       mprisence
