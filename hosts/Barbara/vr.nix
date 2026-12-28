@@ -39,6 +39,14 @@ in
         ];
       };
 
+      # Remove once https://github.com/NixOS/nixpkgs/issues/607493 is fixed
+      basalt-monado = prev.basalt-monado.overrideAttrs (old: {
+        postPatch = (old.postPatch or "") + ''
+          substituteInPlace thirdparty/ros/ros_comm/utilities/roslz4/src/lz4s.c \
+            --replace-fail LZ4_compress_limitedOutput LZ4_compress_default
+        '';
+      });
+
       # Use the nixpkgs package instead of the nixpkgs-xr one, which does not install the .desktop file or icons.
       xr-chaperone = final.callPackage "${final.path}/pkgs/by-name/xr/xr-chaperone/package.nix" { };
     })
