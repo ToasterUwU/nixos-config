@@ -5,9 +5,6 @@
 
   networking.hostName = "Gertrude";
 
-  system.autoUpgrade = {
-    flags = [
-      "--build-host 192.168.178.100"
-    ];
-  };
+  # CPU is too weak, use remote builders instead (override with --max-jobs auto)
+  nix.settings.max-jobs = 0;
 }
