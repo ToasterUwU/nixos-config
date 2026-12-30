@@ -241,7 +241,7 @@
                 afterWindow = lib.getExe wait-for-window;
               in
               [
-                { sh = lib.getExe config.programs.noctalia.package; }
+                { sh = "noctalia"; }
                 { sh = "${afterTray}; discord"; }
                 { sh = "${afterTray}; ${afterWindow} discord; sable"; }
                 { sh = "${afterTray}; openrgb --startminimized --profile Pink"; }
@@ -542,6 +542,7 @@
           };
           noctalia = {
             enable = true;
+            extraPackages = [ (pkgs.python3.withPackages (ps: [ ps.pygobject3 ])) ]; # phone-connect
             settings = {
               shell = {
                 font_family = "Fira Code";
