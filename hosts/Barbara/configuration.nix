@@ -11,6 +11,8 @@
     }
   ];
 
+  system.autoUpgrade.flags = [ "-j 1" ]; # Only limits local builds, remote builders are used on top
+
   networking.hostName = "Barbara";
   networking.interfaces.enp16s0.wakeOnLan.enable = true;
 

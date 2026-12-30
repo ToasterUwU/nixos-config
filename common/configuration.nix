@@ -308,10 +308,7 @@
   system.autoUpgrade = {
     enable = true;
     flake = "github:ToasterUwU/nixos-config";
-    flags = [
-      "--verbose"
-      "-j 1"
-    ];
+    flags = [ "--verbose" ];
     dates = "13:00";
     operation = "boot";
   };
