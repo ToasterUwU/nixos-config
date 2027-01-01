@@ -39,6 +39,10 @@
     };
     hermes-agent.url = "github:NousResearch/hermes-agent";
     nori.url = "github:norifm/nori";
+    nixpkgs-patch-fix-basalt-monado = {
+      url = "https://github.com/NixOS/nixpkgs/pull/609617.diff";
+      flake = false;
+    };
   };
 
   outputs =
